@@ -2,13 +2,21 @@ package application;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ResourceBundle;
+
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
@@ -17,7 +25,7 @@ import javafx.stage.Stage;
 
 public class LoginViewController {
 
-    @FXML
+	@FXML
     private ResourceBundle resources;
 
     @FXML
@@ -33,6 +41,9 @@ public class LoginViewController {
     private RadioButton employeeRB;
 
     @FXML
+    private Label errorLabel;
+
+    @FXML
     private ToggleGroup loginAs;
 
     @FXML
@@ -46,9 +57,50 @@ public class LoginViewController {
     private Scene scene;
     private Stage stage;
     
+    public boolean searchUser(String user_type, String email, String password){
+    	ObservableList<User> users = FXCollections.observableArrayList();
+    	
+    	
+		try {
+			Connection conn = null;
+			conn = DatabaseConnection.getConnection();
+			
+			String query = "select user_id,name,email,password, user_type from users where user_type = \""+ user_type + "\" and email = \""+ email + "\" and password = \"" + password +"\";";
+	    	Statement st;
+	    	ResultSet rs;
+	    	
+			st = conn.createStatement();
+			rs = st.executeQuery(query);
+			
+			User user;
+			while(rs.next()) {
+				user = new User(rs.getInt("user_id"),rs.getString("name"),rs.getString("email"), rs.getString("password"), rs.getString("user_type"));
+				users.add(user);
+			}
+		
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+ 	
+    	if (users.size() == 1) {
+    		return true;
+    	} else {
+    		return false;
+    	}
+    }
+    
     @FXML
     void handleLogin(ActionEvent event) {
-    	if (usernameTF.getText().equals("admin") && passwordTF.getText().equals("admin")) {
+    	String user_type = "";
+    	if (adminRB.isSelected()) {
+    		user_type = "admin";
+    	} else if (customerRB.isSelected()) {
+    		user_type = "customer";
+    	} else if (employeeRB.isSelected()){
+    		user_type = "personnel";
+    	}
+    	
+    	if (searchUser(user_type,usernameTF.getText(),passwordTF.getText())) {
   		  try {
 			root = FXMLLoader.load(getClass().getResource("AnimalListView.fxml"));
 		  } catch (IOException e) {
@@ -61,7 +113,8 @@ public class LoginViewController {
   		  stage.setScene(scene);
   		  stage.show();    		
 	  	} else {
-	  		System.out.println("You username or password is wrong");
+	  		System.out.println("Your email or password is wrong. Try again :)");
+	  		errorLabel.setVisible(true);
 	  	}
     }
 
@@ -70,10 +123,10 @@ public class LoginViewController {
         assert adminRB != null : "fx:id=\"adminRB\" was not injected: check your FXML file 'LoginView.fxml'.";
         assert customerRB != null : "fx:id=\"customerRB\" was not injected: check your FXML file 'LoginView.fxml'.";
         assert employeeRB != null : "fx:id=\"employeeRB\" was not injected: check your FXML file 'LoginView.fxml'.";
+        assert errorLabel != null : "fx:id=\"errorLabel\" was not injected: check your FXML file 'LoginView.fxml'.";
         assert loginAs != null : "fx:id=\"loginAs\" was not injected: check your FXML file 'LoginView.fxml'.";
         assert passwordTF != null : "fx:id=\"passwordTF\" was not injected: check your FXML file 'LoginView.fxml'.";
         assert usernameTF != null : "fx:id=\"usernameTF\" was not injected: check your FXML file 'LoginView.fxml'.";
-
     }
 
 }
