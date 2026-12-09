@@ -75,6 +75,9 @@ public class LoginViewController {
 			User user;
 			while(rs.next()) {
 				user = new User(rs.getInt("user_id"),rs.getString("name"),rs.getString("email"), rs.getString("password"), rs.getString("user_type"));
+				if (user != null) {
+					AquariumSystem.setCurrentUser(user);
+				}
 				users.add(user);
 			}
 		
@@ -102,7 +105,7 @@ public class LoginViewController {
     	
     	if (searchUser(user_type,usernameTF.getText(),passwordTF.getText())) {
   		  try {
-			root = FXMLLoader.load(getClass().getResource("AnimalListView.fxml"));
+			root = FXMLLoader.load(getClass().getResource("dashBoard.fxml"));
 		  } catch (IOException e) {
 			e.printStackTrace();
 			System.out.println(e.getMessage());

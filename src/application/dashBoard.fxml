@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="534.0" prefWidth="846.0" style="-fx-background-color: #F4F2D8;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.DashboardController">
+   <children>
+      <Label layoutX="50.0" layoutY="33.0" text="Dashboard" textFill="#ef4832">
+         <font>
+            <Font name="Segoe UI Black" size="38.0" />
+         </font>
+      </Label>
+      <Button layoutX="708.0" layoutY="44.0" mnemonicParsing="false" onAction="#handleLogout" prefHeight="33.0" prefWidth="89.0" style="-fx-background-color: #EF4832;" text="Log out" textFill="#f4f2d8">
+         <font>
+            <Font name="Segoe UI" size="12.0" />
+         </font>
+      </Button>
+      <Label fx:id="welcomeLabel" layoutX="50.0" layoutY="88.0" text="Welcome, guest" textFill="#264e85">
+         <font>
+            <Font name="Segoe UI" size="17.0" />
+         </font>
+      </Label>
+      <VBox layoutX="50.0" layoutY="156.0" prefHeight="332.0" prefWidth="203.0" spacing="10.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#goToAnimalList" prefHeight="43.0" prefWidth="203.0" style="-fx-border-color: #264E85; -fx-border-width: 3px; -fx-background-color: #FFFFFF; -fx-border-radius: 5px;" text="Animal List" textFill="#ef4832">
+               <font>
+                  <Font name="Segoe UI Black" size="19.0" />
+               </font>
+               <graphic>
+                  <ImageView fitHeight="30.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@fishIcon.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#goToEmployeeList" prefHeight="43.0" prefWidth="203.0" style="-fx-border-color: #264E85; -fx-border-width: 3px; -fx-background-color: #FFFFFF; -fx-border-radius: 5px;" text="Employees" textFill="#ef4832">
+               <font>
+                  <Font name="Segoe UI Black" size="19.0" />
+               </font>
+               <graphic>
+                  <ImageView fitHeight="30.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@fishIcon.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </VBox>
+      <PieChart fx:id="chart" layoutX="297.0" layoutY="156.0" prefHeight="250.0" prefWidth="496.0" style="-fx-border-color: #264E85; -fx-border-width: 3px; -fx-border-radius: 5px;" />
+      <HBox layoutX="297.0" layoutY="415.0" prefHeight="73.0" prefWidth="496.0" spacing="10.0">
+         <children>
+            <Label fx:id="employeeCountLabel" alignment="CENTER" prefHeight="105.0" prefWidth="236.0" style="-fx-background-color: #264E85;" text=" 12 Employees" textFill="WHITE">
+               <font>
+                  <Font name="Segoe UI Black" size="18.0" />
+               </font>
+            </Label>
+            <Label fx:id="cutomerCountLabel" alignment="CENTER" prefHeight="73.0" prefWidth="251.0" style="-fx-background-color: #264E85;" text="13 Customers" textFill="WHITE">
+               <font>
+                  <Font name="Segoe UI Black" size="18.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>
