@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,6 +14,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class AnimalListController {
@@ -44,13 +47,22 @@ public class AnimalListController {
     private TextField speciesNameTF;
 
     @FXML
-    private ComboBox<?> speciesTypeCB;
+    private ComboBox<String> speciesTypeCB;
 
     @FXML
     private TextField tankIdTF;
 
     @FXML
     private TextField weightTF;
+    
+    @FXML
+    private VBox fishOptions;
+    
+    @FXML
+    private VBox invertebrateOptions;
+    
+    @FXML
+    private VBox reptileOptions;
     
     
     private Parent root;
@@ -72,6 +84,24 @@ public class AnimalListController {
   		  stage.show();
     }
 
+    
+    @FXML
+    void renderSpeciesOptions(ActionEvent event) {
+    	if (speciesTypeCB.getValue() == "Fish") {
+    		fishOptions.setVisible(true);
+    		invertebrateOptions.setVisible(false);
+    		reptileOptions.setVisible(false);
+    	} else if (speciesTypeCB.getValue() == "Reptile") {
+    		fishOptions.setVisible(false);
+    		invertebrateOptions.setVisible(false);
+    		reptileOptions.setVisible(true);
+    	} else if (speciesTypeCB.getValue() == "Invertebrate") {
+    		fishOptions.setVisible(false);
+    		invertebrateOptions.setVisible(true);
+    		reptileOptions.setVisible(false);
+    	}
+    }
+    
     @FXML
     void initialize() {
         assert dietTypeTF != null : "fx:id=\"dietTypeTF\" was not injected: check your FXML file 'AnimalListView.fxml'.";
@@ -86,7 +116,8 @@ public class AnimalListController {
         assert weightTF != null : "fx:id=\"weightTF\" was not injected: check your FXML file 'AnimalListView.fxml'.";
         
 
-
+        ObservableList<String> speciesType = FXCollections.observableArrayList("Fish", "Reptile", "Invertebrate");
+        speciesTypeCB.setItems(speciesType);
     }
 
 }

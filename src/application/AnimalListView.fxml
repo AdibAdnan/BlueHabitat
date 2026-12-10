@@ -126,12 +126,12 @@
                         <Font name="Segoe UI Black" size="12.0" />
                      </font>
                   </Label>
-                  <ComboBox fx:id="speciesTypeCB" prefHeight="25.0" prefWidth="201.0" />
+                  <ComboBox fx:id="speciesTypeCB" onAction="#renderSpeciesOptions" prefHeight="25.0" prefWidth="201.0" promptText="Choose a species type" />
                </children>
             </HBox>
             <StackPane prefHeight="95.0" prefWidth="331.0">
                <children>
-                  <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                  <VBox fx:id="fishOptions" prefHeight="200.0" prefWidth="100.0" spacing="10.0" visible="false">
                      <children>
                         <HBox prefHeight="0.0" prefWidth="331.0" spacing="20.0">
                            <children>
@@ -166,7 +166,7 @@
                         </HBox>
                      </children>
                   </VBox>
-                  <VBox layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" spacing="10.0" visible="false">
+                  <VBox fx:id="reptileOptions" layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" spacing="10.0" visible="false">
                      <children>
                         <HBox prefHeight="0.0" prefWidth="331.0" spacing="20.0">
                            <children>
@@ -180,7 +180,7 @@
                         </HBox>
                      </children>
                   </VBox>
-                  <VBox layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" spacing="10.0" visible="false">
+                  <VBox fx:id="invertebrateOptions" layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" spacing="10.0" visible="false">
                      <children>
                         <HBox prefHeight="0.0" prefWidth="331.0" spacing="20.0">
                            <children>
