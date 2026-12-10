@@ -27,12 +27,18 @@
             <Font name="Segoe UI Bold" size="30.0" />
          </font>
       </Label>
-      <TableView layoutX="364.0" layoutY="14.0" prefHeight="508.0" prefWidth="468.0">
+      <TableView fx:id="animalListTable" layoutX="364.0" layoutY="14.0" onMouseClicked="#handleRowSelect" prefHeight="508.0" prefWidth="468.0">
         <columns>
-          <TableColumn prefWidth="75.0" text="Animal ID" />
-          <TableColumn prefWidth="179.0" text="Species Name" />
-            <TableColumn minWidth="0.0" prefWidth="78.0" text="Tank Id" />
-            <TableColumn prefWidth="135.0" text="Species Type" />
+          <TableColumn fx:id="animalIdCol" prefWidth="75.0" text="Animal ID" />
+          <TableColumn fx:id="speciesNameCol" prefWidth="179.0" text="Species Name" />
+            <TableColumn fx:id="scientificNameCol" minWidth="0.0" prefWidth="135.0" text="Scientific Name" />
+            <TableColumn fx:id="speciesTypeCol" prefWidth="78.0" text="Species Type" />
+            <TableColumn fx:id="weightCol" prefWidth="135.0" text="Weight" />
+            <TableColumn fx:id="dietTypeCol" prefWidth="135.0" text="Diet Type" />
+            <TableColumn fx:id="minTempCol" prefWidth="135.0" text="Min Temp" />
+            <TableColumn fx:id="maxTempCol" prefWidth="135.0" text="Max Temp" />
+            <TableColumn fx:id="minPhCol" prefWidth="135.0" text="Min pH" />
+            <TableColumn fx:id="maxPhCol" prefWidth="135.0" text="Max pH" />
         </columns>
       </TableView>
       <VBox layoutX="22.0" layoutY="68.0" prefHeight="454.0" prefWidth="331.0" spacing="10.0">
@@ -131,7 +137,7 @@
             </HBox>
             <StackPane prefHeight="95.0" prefWidth="331.0">
                <children>
-                  <VBox fx:id="fishOptions" prefHeight="200.0" prefWidth="100.0" spacing="10.0" visible="false">
+                  <VBox fx:id="reptileOptions" prefHeight="200.0" prefWidth="100.0" spacing="10.0" visible="false">
                      <children>
                         <HBox prefHeight="0.0" prefWidth="331.0" spacing="20.0">
                            <children>
@@ -166,7 +172,7 @@
                         </HBox>
                      </children>
                   </VBox>
-                  <VBox fx:id="reptileOptions" layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" spacing="10.0" visible="false">
+                  <VBox fx:id="fishOptions" layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" spacing="10.0" visible="false">
                      <children>
                         <HBox prefHeight="0.0" prefWidth="331.0" spacing="20.0">
                            <children>

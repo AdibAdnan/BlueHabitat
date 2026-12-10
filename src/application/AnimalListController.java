@@ -2,8 +2,16 @@ package application;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ResourceBundle;
 
+import animal_classes.Animal;
+import animal_classes.Fish;
+import animal_classes.Invertebrate;
+import animal_classes.Reptile;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -13,7 +21,11 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -64,6 +76,41 @@ public class AnimalListController {
     @FXML
     private VBox reptileOptions;
     
+    @FXML
+    private TableView<Animal> animalListTable;
+    
+    @FXML
+    private TableColumn<Animal, Integer> animalIdCol;
+    
+    @FXML
+    private TableColumn<Animal, String> speciesNameCol;
+    
+    @FXML
+    private TableColumn<Animal, String> scientificNameCol;
+    
+    @FXML
+    private TableColumn<Animal, String> speciesTypeCol;
+    
+    @FXML
+    private TableColumn<Animal, Double> weightCol;
+
+    @FXML
+    private TableColumn<Animal, String> dietTypeCol;
+
+    @FXML
+    private TableColumn<Animal, Double> minTempCol;
+    
+    @FXML
+    private TableColumn<Animal, Double> maxTempCol;
+    
+    @FXML
+    private TableColumn<Animal, Double> minPhCol;
+    
+    @FXML
+    private TableColumn<Animal, Double> maxPhCol;
+    
+    
+    
     
     private Parent root;
     private Scene scene;
@@ -102,6 +149,87 @@ public class AnimalListController {
     	}
     }
     
+    public ObservableList<Animal> getAnimalList(){
+    	ObservableList<Animal> animalList = FXCollections.observableArrayList();
+    	
+    	
+		try {
+			Connection conn = null;
+			conn = DatabaseConnection.getConnection();
+			
+			String query = "SELECT * FROM animals";
+	    	Statement st;
+	    	ResultSet rs;
+	    	
+			st = conn.createStatement();
+			rs = st.executeQuery(query);
+			
+			Animal animal = null;
+			while(rs.next()) {
+				String species_type = rs.getString("species_type");
+				if (species_type.equalsIgnoreCase("Fish")) {
+					animal = new Fish(rs.getString("species_name"), rs.getString("scientific_name"), rs.getDouble("weight"), rs.getString("diet_type"), rs.getDouble("min_temp"), rs.getDouble("max_temp"), rs.getDouble("min_ph"), rs.getDouble("max_ph"),rs.getString("water_salinity"));
+				} else if (species_type.equalsIgnoreCase("Reptile")) {
+					animal = new Reptile(rs.getString("species_name"), rs.getString("scientific_name"), rs.getDouble("weight"), rs.getString("diet_type"), rs.getDouble("min_temp"), rs.getDouble("max_temp"), rs.getDouble("min_ph"), rs.getDouble("max_ph"),rs.getDouble("basking_temp"), rs.getDouble("max_time_underwater"), rs.getBoolean("need_dry_land"));
+				} else if (species_type.equalsIgnoreCase("Invertebrate")) {
+					animal = new Invertebrate(rs.getString("species_name"), rs.getString("scientific_name"), rs.getDouble("weight"), rs.getString("diet_type"), rs.getDouble("min_temp"), rs.getDouble("max_temp"), rs.getDouble("min_ph"), rs.getDouble("max_ph"),rs.getBoolean("isMolting"));
+				}
+				
+				animalList.add(animal);
+			}
+		
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+ 	
+    	return animalList;
+    }
+    
+    public void showAnimalList() {
+    	ObservableList<Animal> animalList = getAnimalList();
+    	
+    	animalIdCol.setCellValueFactory(new PropertyValueFactory<Animal,Integer>("id"));
+    	speciesNameCol.setCellValueFactory(new PropertyValueFactory<Animal,String>("speciesName"));
+    	scientificNameCol.setCellValueFactory(new PropertyValueFactory<Animal,String>("scientificName"));
+    	speciesTypeCol.setCellValueFactory(new PropertyValueFactory<Animal,String>("speciesType"));
+    	weightCol.setCellValueFactory(new PropertyValueFactory<Animal,Double>("weight"));
+    	dietTypeCol.setCellValueFactory(new PropertyValueFactory<Animal,String>("dietType"));
+    	minTempCol.setCellValueFactory(new PropertyValueFactory<Animal,Double>("minTemperature"));
+    	maxTempCol.setCellValueFactory(new PropertyValueFactory<Animal,Double>("MaxTemperature"));
+    	minPhCol.setCellValueFactory(new PropertyValueFactory<Animal,Double>("minPhLevel"));
+    	maxPhCol.setCellValueFactory(new PropertyValueFactory<Animal,Double>("maxPhLevel"));
+    	
+    	animalListTable.setItems(animalList);
+    }
+   
+    
+    @FXML
+    void handleRowSelect(MouseEvent event) {
+    	Animal animal = animalListTable.getSelectionModel().getSelectedItem();
+    	
+    	speciesNameTF.setText(animal.getSpeciesName());
+    	scientificNameTF.setText(animal.getScientificName());
+    	weightTF.setText(animal.getWeight() + "");
+    	dietTypeTF.setText(animal.getDietType());
+    	minTempTF.setText(animal.getMinTemperature() + "");
+    	maxTempTF.setText(animal.getMaxTemperature() + "");
+    	minPhTF.setText(animal.getMinPhLevel() + "");
+    	maxPhTF.setText(animal.getMaxPhLevel() + "");
+    	speciesTypeCB.setValue(animal.getSpeciesType());
+    	
+    	
+    }
+    
+    private void executeQuery(String query) {
+    	try {
+			Connection conn = DatabaseConnection.getConnection();
+			Statement st = conn.createStatement();
+			st.executeUpdate(query);
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+    }
+    
     @FXML
     void initialize() {
         assert dietTypeTF != null : "fx:id=\"dietTypeTF\" was not injected: check your FXML file 'AnimalListView.fxml'.";
@@ -118,6 +246,8 @@ public class AnimalListController {
 
         ObservableList<String> speciesType = FXCollections.observableArrayList("Fish", "Reptile", "Invertebrate");
         speciesTypeCB.setItems(speciesType);
+        
+        showAnimalList();
     }
 
 }
