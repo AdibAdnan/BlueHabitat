@@ -3,10 +3,10 @@ package animal_classes;
 public class Invertebrate extends Animal{
     private boolean isMolting;
 
-    public Invertebrate(String speciesName, String scientificName, double weight, String dietType,
+    public Invertebrate(int id,String speciesName, String scientificName, double weight, String dietType,
                          double minTemp, double maxTemp, double minPh, double maxPh,
-                         boolean isMolting) {
-        super(speciesName, scientificName, weight, dietType, minTemp, maxTemp, minPh, maxPh);
+                         boolean isMolting, int tankId) {
+        super(id, speciesName, scientificName, weight, dietType, minTemp, maxTemp, minPh, maxPh, tankId);
         this.isMolting = isMolting;
     }
 

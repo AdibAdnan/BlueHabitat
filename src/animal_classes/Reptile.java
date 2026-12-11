@@ -5,10 +5,10 @@ public class Reptile extends Animal{
     private double maxTimeUnderwater;
     private boolean requiresDryLand;
 
-    public Reptile(String speciesName, String scientificName, double weight, String dietType,
+    public Reptile(int id,String speciesName, String scientificName, double weight, String dietType,
                     double minTemp, double maxTemp, double minPh, double maxPh,
-                    double baskingTemperature, double maxTimeUnderwater, boolean requiresDryLand) {
-        super(speciesName, scientificName, weight, dietType, minTemp, maxTemp, minPh, maxPh);
+                    double baskingTemperature, double maxTimeUnderwater, boolean requiresDryLand, int tankId) {
+        super(id,speciesName, scientificName, weight, dietType, minTemp, maxTemp, minPh, maxPh, tankId);
         this.baskingTemperature = baskingTemperature;
         this.maxTimeUnderwater = maxTimeUnderwater;
         this.requiresDryLand = requiresDryLand;

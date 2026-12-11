@@ -3,9 +3,9 @@ package animal_classes;
 public class Fish extends Animal{
     private String waterSalinity; 
 
-    public Fish(String speciesName, String scientificName, double weight, String dietType,
-                  double minTemp, double maxTemp, double minPh, double maxPh, String waterSalinity) {
-        super(speciesName, scientificName, weight, dietType, minTemp, maxTemp, minPh, maxPh);
+    public Fish(int id, String speciesName, String scientificName, double weight, String dietType,
+                  double minTemp, double maxTemp, double minPh, double maxPh, String waterSalinity, int tankId) {
+        super(id,speciesName, scientificName, weight, dietType, minTemp, maxTemp, minPh, maxPh, tankId);
         this.waterSalinity = waterSalinity;
     }
 

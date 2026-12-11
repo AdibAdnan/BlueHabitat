@@ -146,7 +146,7 @@
                                     <Font name="Segoe UI Black" size="12.0" />
                                  </font>
                               </Label>
-                              <TextField fx:id="tankIdTF1" prefHeight="25.0" prefWidth="184.0" />
+                              <TextField fx:id="baskingTempTF" prefHeight="25.0" prefWidth="184.0" />
                            </children>
                         </HBox>
                         <HBox layoutX="10.0" layoutY="10.0" prefHeight="0.0" prefWidth="331.0" spacing="20.0">
@@ -156,7 +156,7 @@
                                     <Font name="Segoe UI Black" size="12.0" />
                                  </font>
                               </Label>
-                              <TextField fx:id="tankIdTF11" prefHeight="25.0" prefWidth="191.0" />
+                              <TextField fx:id="maxTimeUnderwaterTF" prefHeight="25.0" prefWidth="191.0" />
                            </children>
                         </HBox>
                         <HBox layoutX="10.0" layoutY="45.0" prefHeight="0.0" prefWidth="331.0" spacing="20.0">
@@ -166,8 +166,8 @@
                                     <Font name="Segoe UI Black" size="12.0" />
                                  </font>
                               </Label>
-                              <RadioButton mnemonicParsing="false" prefHeight="17.0" prefWidth="77.0" text="Yes" />
-                              <RadioButton layoutX="181.0" layoutY="10.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="48.0" text="No" />
+                              <RadioButton fx:id="needDryLandYesRB" mnemonicParsing="false" prefHeight="17.0" prefWidth="77.0" text="Yes" />
+                              <RadioButton fx:id="needDryLandNoRB" layoutX="181.0" layoutY="10.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="48.0" text="No" />
                            </children>
                         </HBox>
                      </children>
@@ -181,7 +181,7 @@
                                     <Font name="Segoe UI Black" size="12.0" />
                                  </font>
                               </Label>
-                              <TextField fx:id="tankIdTF11" prefHeight="25.0" prefWidth="184.0" />
+                              <TextField fx:id="waterSalinityTF" prefHeight="25.0" prefWidth="184.0" />
                            </children>
                         </HBox>
                      </children>
@@ -195,8 +195,8 @@
                                     <Font name="Segoe UI Black" size="12.0" />
                                  </font>
                               </Label>
-                              <RadioButton mnemonicParsing="false" prefHeight="17.0" prefWidth="77.0" text="Yes" />
-                              <RadioButton mnemonicParsing="false" prefHeight="17.0" prefWidth="48.0" text="No" />
+                              <RadioButton fx:id="isMoltingYesRB" mnemonicParsing="false" prefHeight="17.0" prefWidth="77.0" text="Yes" />
+                              <RadioButton fx:id="isMoltingNoRB" mnemonicParsing="false" prefHeight="17.0" prefWidth="48.0" text="No" />
                            </children>
                         </HBox>
                      </children>
@@ -211,7 +211,7 @@
             <HBox prefHeight="20.0" prefWidth="331.0" spacing="10.0">
                <children>
                   <Button mnemonicParsing="false" prefHeight="31.0" prefWidth="183.0" style="-fx-border-color: #264E85; -fx-border-width: 3px; -fx-border-radius: 2px; -fx-background-color: #F4F2D8;" text="UPDATE" textFill="#264e85" />
-                  <Button mnemonicParsing="false" prefHeight="31.0" prefWidth="187.0" style="-fx-background-color: EF4832;" text="REMOVE" textFill="WHITE" />
+                  <Button mnemonicParsing="false" onAction="#handleRemoveBtn" prefHeight="31.0" prefWidth="187.0" style="-fx-background-color: EF4832;" text="REMOVE" textFill="WHITE" />
                </children>
             </HBox>
          </children>

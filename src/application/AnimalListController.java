@@ -21,6 +21,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -68,6 +69,28 @@ public class AnimalListController {
     private TextField weightTF;
     
     @FXML
+    private TextField waterSalinityTF;
+    
+
+    @FXML
+    private TextField baskingTempTF;
+
+    @FXML
+    private TextField maxTimeUnderwaterTF;
+    
+    @FXML
+    private RadioButton needDryLandNoRB;
+
+    @FXML
+    private RadioButton needDryLandYesRB;
+    
+    @FXML
+    private RadioButton isMoltingNoRB;
+
+    @FXML
+    private RadioButton isMoltingYesRB;
+    
+    @FXML
     private VBox fishOptions;
     
     @FXML
@@ -110,8 +133,6 @@ public class AnimalListController {
     private TableColumn<Animal, Double> maxPhCol;
     
     
-    
-    
     private Parent root;
     private Scene scene;
     private Stage stage;
@@ -130,8 +151,7 @@ public class AnimalListController {
   		  stage.setScene(scene);
   		  stage.show();
     }
-
-    
+ 
     @FXML
     void renderSpeciesOptions(ActionEvent event) {
     	if (speciesTypeCB.getValue() == "Fish") {
@@ -168,11 +188,11 @@ public class AnimalListController {
 			while(rs.next()) {
 				String species_type = rs.getString("species_type");
 				if (species_type.equalsIgnoreCase("Fish")) {
-					animal = new Fish(rs.getString("species_name"), rs.getString("scientific_name"), rs.getDouble("weight"), rs.getString("diet_type"), rs.getDouble("min_temp"), rs.getDouble("max_temp"), rs.getDouble("min_ph"), rs.getDouble("max_ph"),rs.getString("water_salinity"));
+					animal = new Fish(rs.getInt("animal_id"),rs.getString("species_name"), rs.getString("scientific_name"), rs.getDouble("weight"), rs.getString("diet_type"), rs.getDouble("min_temp"), rs.getDouble("max_temp"), rs.getDouble("min_ph"), rs.getDouble("max_ph"),rs.getString("water_salinity"), rs.getInt("tank_id"));
 				} else if (species_type.equalsIgnoreCase("Reptile")) {
-					animal = new Reptile(rs.getString("species_name"), rs.getString("scientific_name"), rs.getDouble("weight"), rs.getString("diet_type"), rs.getDouble("min_temp"), rs.getDouble("max_temp"), rs.getDouble("min_ph"), rs.getDouble("max_ph"),rs.getDouble("basking_temp"), rs.getDouble("max_time_underwater"), rs.getBoolean("need_dry_land"));
+					animal = new Reptile(rs.getInt("animal_id"),rs.getString("species_name"), rs.getString("scientific_name"), rs.getDouble("weight"), rs.getString("diet_type"), rs.getDouble("min_temp"), rs.getDouble("max_temp"), rs.getDouble("min_ph"), rs.getDouble("max_ph"),rs.getDouble("basking_temp"), rs.getDouble("max_time_underwater"), rs.getBoolean("need_dry_land"), rs.getInt("tank_id"));
 				} else if (species_type.equalsIgnoreCase("Invertebrate")) {
-					animal = new Invertebrate(rs.getString("species_name"), rs.getString("scientific_name"), rs.getDouble("weight"), rs.getString("diet_type"), rs.getDouble("min_temp"), rs.getDouble("max_temp"), rs.getDouble("min_ph"), rs.getDouble("max_ph"),rs.getBoolean("isMolting"));
+					animal = new Invertebrate(rs.getInt("animal_id"),rs.getString("species_name"), rs.getString("scientific_name"), rs.getDouble("weight"), rs.getString("diet_type"), rs.getDouble("min_temp"), rs.getDouble("max_temp"), rs.getDouble("min_ph"), rs.getDouble("max_ph"),rs.getBoolean("isMolting"), rs.getInt("tank_id"));
 				}
 				
 				animalList.add(animal);
@@ -199,9 +219,22 @@ public class AnimalListController {
     	minPhCol.setCellValueFactory(new PropertyValueFactory<Animal,Double>("minPhLevel"));
     	maxPhCol.setCellValueFactory(new PropertyValueFactory<Animal,Double>("maxPhLevel"));
     	
+    	
     	animalListTable.setItems(animalList);
     }
    
+    
+    @FXML
+    void handleRemoveBtn(ActionEvent event) {
+    	Animal selectedAnimal = animalListTable.getSelectionModel().getSelectedItem();
+    	
+    	if (selectedAnimal != null) {
+        	String query = "DELETE FROM animals WHERE animal_id = '" +  selectedAnimal.getId() +"'" ;
+    		executeQuery(query);
+        	showAnimalList();
+    	}
+
+    }
     
     @FXML
     void handleRowSelect(MouseEvent event) {
@@ -216,7 +249,30 @@ public class AnimalListController {
     	minPhTF.setText(animal.getMinPhLevel() + "");
     	maxPhTF.setText(animal.getMaxPhLevel() + "");
     	speciesTypeCB.setValue(animal.getSpeciesType());
+    	tankIdTF.setText(animal.getTankId() + "");
     	
+    	if (animal.getSpeciesType().equalsIgnoreCase("Fish")) {
+    		waterSalinityTF.setText(((Fish)animal).getWaterSalinity());
+    	} else if (animal.getSpeciesType().equalsIgnoreCase("Reptile")) {
+    		baskingTempTF.setText(((Reptile)animal).getBaskingTemperature() + "");
+    		maxTimeUnderwaterTF.setText(((Reptile)animal).getMaxTimeUnderwater() + "");
+    		
+    		if (((Reptile)animal).isRequiresDryLand()){
+    			needDryLandYesRB.setSelected(true);
+    			needDryLandNoRB.setSelected(false);
+    		} else {
+    			needDryLandYesRB.setSelected(false);
+    			needDryLandNoRB.setSelected(true);
+    		}
+    	} else if (animal.getSpeciesType().equalsIgnoreCase("Invertebrate")) {
+    		if (((Invertebrate)animal).isMolting()){
+    			isMoltingYesRB.setSelected(true);
+    			isMoltingNoRB.setSelected(false);
+    		} else {
+    			isMoltingYesRB.setSelected(false);
+    			isMoltingNoRB.setSelected(true);
+    		}
+    	}
     	
     }
     
