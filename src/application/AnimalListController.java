@@ -154,15 +154,15 @@ public class AnimalListController {
  
     @FXML
     void renderSpeciesOptions(ActionEvent event) {
-    	if (speciesTypeCB.getValue() == "Fish") {
+    	if (speciesTypeCB.getValue().equalsIgnoreCase("Fish")) {
     		fishOptions.setVisible(true);
     		invertebrateOptions.setVisible(false);
     		reptileOptions.setVisible(false);
-    	} else if (speciesTypeCB.getValue() == "Reptile") {
+    	} else if (speciesTypeCB.getValue().equalsIgnoreCase("Reptile")) {
     		fishOptions.setVisible(false);
     		invertebrateOptions.setVisible(false);
     		reptileOptions.setVisible(true);
-    	} else if (speciesTypeCB.getValue() == "Invertebrate") {
+    	} else if (speciesTypeCB.getValue().equalsIgnoreCase("Invertebrate")) {
     		fishOptions.setVisible(false);
     		invertebrateOptions.setVisible(true);
     		reptileOptions.setVisible(false);
@@ -234,6 +234,71 @@ public class AnimalListController {
         	showAnimalList();
     	}
 
+    }
+    
+
+    @FXML
+    void handleAddBtn(ActionEvent event) {
+    	System.out.println("added");
+    	String query = "INSERT INTO animals ("
+    			+ "    species_name,"
+    			+ "    scientific_name,\r\n"
+    			+ "    weight,\r\n"
+    			+ "    diet_type,\r\n"
+    			+ "    min_temp,\r\n"
+    			+ "    max_temp,\r\n"
+    			+ "    min_ph,\r\n"
+    			+ "    max_ph,\r\n"
+    			+ "    tank_id,\r\n"
+    			+ "    species_type,\r\n"
+    			+ "    water_salinity,\r\n"
+    			+ "    basking_temp,\r\n"
+    			+ "    max_time_underwater,\r\n"
+    			+ "    need_dry_land,\r\n"
+    			+ "    isMolting\r\n"
+    			+ ") VALUES (\r\n"
+    			+ "    ' "+ speciesNameTF.getText() +"',\r\n"
+    			+ "    ' " + scientificNameTF.getText() + "',\r\n"
+    			+ "    "+ weightTF.getText() +",\r\n"
+    			+ "    '"+ dietTypeTF.getText() +"',\r\n"
+    			+ "    "+ minTempTF.getText() +",\r\n"
+    			+ "    "+ maxTempTF.getText() +",\r\n"
+    			+ "    "+ minPhTF.getText() +",\r\n"
+    			+ "    "+ maxPhTF.getText() +",\r\n"
+    			+ "    "+ tankIdTF.getText() +",\r\n";
+    			
+    			
+    			if (speciesTypeCB.getValue().equalsIgnoreCase("Fish")) {
+        			query += "    '" + speciesTypeCB.getValue() +"',\r\n"
+        	    			+ "    '" + waterSalinityTF.getText() +"',\r\n"
+        	    			+ "    NULL,\r\n"
+        	    			+ "    NULL,\r\n"
+        	    			+ "    NULL,\r\n"
+        	    			+ "    NULL\r\n"
+        	    			+ ")";
+    			} else if (speciesTypeCB.getValue().equalsIgnoreCase("Invertebrate")) {
+    				query += "    'Invertebrate',\r\n"
+    						+ "    NULL,\r\n"
+    						+ "    NULL,\r\n"
+    						+ "    NULL,\r\n"
+    						+ "    NULL,\r\n"
+    						+ "    "+ isMoltingYesRB.isSelected() +"\r\n"
+    						+ ");"; 
+    			} else if (speciesTypeCB.getValue().equalsIgnoreCase("Reptile")) {
+    				query += "    'Reptile',\r\n"
+    						+ "    NULL,\r\n"
+    						+ "    " + baskingTempTF.getText() +",\r\n"
+    						+ "    " + maxTimeUnderwaterTF.getText() +",\r\n"
+    						+ "    " + needDryLandYesRB.isSelected() +",\r\n"
+    						+ "    NULL\r\n"
+    						+ ")";
+    			}
+
+    	
+    
+    			
+		executeQuery(query);
+    	showAnimalList();
     }
     
     @FXML
