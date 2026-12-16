@@ -2,14 +2,9 @@ package application;
 
 import java.io.IOException;
 import java.net.URL;
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ResourceBundle;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import aquarium.AquariumSystem;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -57,41 +52,6 @@ public class LoginViewController {
     private Scene scene;
     private Stage stage;
     
-    public boolean searchUser(String user_type, String email, String password){
-    	ObservableList<User> users = FXCollections.observableArrayList();
-    	
-    	
-		try {
-			Connection conn = null;
-			conn = DatabaseConnection.getConnection();
-			
-			String query = "select user_id,name,email,password, user_type from users where user_type = \""+ user_type + "\" and email = \""+ email + "\" and password = \"" + password +"\";";
-	    	Statement st;
-	    	ResultSet rs;
-	    	
-			st = conn.createStatement();
-			rs = st.executeQuery(query);
-			
-			User user;
-			while(rs.next()) {
-				user = new User(rs.getInt("user_id"),rs.getString("name"),rs.getString("email"), rs.getString("password"), rs.getString("user_type"));
-				if (user != null) {
-					AquariumSystem.setCurrentUser(user);
-				}
-				users.add(user);
-			}
-		
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
- 	
-    	if (users.size() == 1) {
-    		return true;
-    	} else {
-    		return false;
-    	}
-    }
-    
     @FXML
     void handleLogin(ActionEvent event) {
     	String user_type = "";
@@ -103,7 +63,7 @@ public class LoginViewController {
     		user_type = "personnel";
     	}
     	
-    	if (searchUser(user_type,usernameTF.getText(),passwordTF.getText())) {
+    	if (AquariumSystem.login(usernameTF.getText(), passwordTF.getText(), user_type) != null) {
   		  try {
 			root = FXMLLoader.load(getClass().getResource("dashBoard.fxml"));
 		  } catch (IOException e) {
