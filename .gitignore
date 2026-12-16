@@ -1,0 +1,8 @@
+# Ignore everything
+*
+
+# Except .gitignore and src/ (including all subdirectories and files)
+!.gitignore
+!src/
+!src/**/
+!src/**
