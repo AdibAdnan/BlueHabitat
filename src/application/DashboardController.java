@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import aquarium.AquariumSystem;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -63,9 +64,9 @@ public class DashboardController {
 
     @FXML
     void handleLogout(ActionEvent event) {
-    	AquariumSystem.setCurrentUser(null);
+    	AquariumSystem.logout();
     	try {
-			root = FXMLLoader.load(getClass().getResource("loginView.fxml"));
+			root = FXMLLoader.load(getClass().getResource("LoginView.fxml"));
 		  } catch (IOException e) {
 			e.printStackTrace();
 			System.out.println(e.getMessage());

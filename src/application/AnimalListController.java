@@ -2,16 +2,13 @@ package application;
 
 import java.io.IOException;
 import java.net.URL;
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ResourceBundle;
 
-import animal_classes.Animal;
-import animal_classes.Fish;
-import animal_classes.Invertebrate;
-import animal_classes.Reptile;
+import aquarium.Animal;
+import aquarium.AquariumSystem;
+import aquarium.Fishes;
+import aquarium.Invertebrates;
+import aquarium.Reptiles;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -103,7 +100,7 @@ public class AnimalListController {
     private TableView<Animal> animalListTable;
     
     @FXML
-    private TableColumn<Animal, Integer> animalIdCol;
+    private TableColumn<Animal, String> animalIdCol;
     
     @FXML
     private TableColumn<Animal, String> speciesNameCol;
@@ -154,15 +151,15 @@ public class AnimalListController {
  
     @FXML
     void renderSpeciesOptions(ActionEvent event) {
-    	if (speciesTypeCB.getValue().equalsIgnoreCase("Fish")) {
+    	if ("Fish".equals(speciesTypeCB.getValue())) {
     		fishOptions.setVisible(true);
     		invertebrateOptions.setVisible(false);
     		reptileOptions.setVisible(false);
-    	} else if (speciesTypeCB.getValue().equalsIgnoreCase("Reptile")) {
+    	} else if ("Reptile".equals(speciesTypeCB.getValue())) {
     		fishOptions.setVisible(false);
     		invertebrateOptions.setVisible(false);
     		reptileOptions.setVisible(true);
-    	} else if (speciesTypeCB.getValue().equalsIgnoreCase("Invertebrate")) {
+    	} else if ("Invertebrate".equals(speciesTypeCB.getValue())) {
     		fishOptions.setVisible(false);
     		invertebrateOptions.setVisible(true);
     		reptileOptions.setVisible(false);
@@ -170,45 +167,13 @@ public class AnimalListController {
     }
     
     public ObservableList<Animal> getAnimalList(){
-    	ObservableList<Animal> animalList = FXCollections.observableArrayList();
-    	
-    	
-		try {
-			Connection conn = null;
-			conn = DatabaseConnection.getConnection();
-			
-			String query = "SELECT * FROM animals";
-	    	Statement st;
-	    	ResultSet rs;
-	    	
-			st = conn.createStatement();
-			rs = st.executeQuery(query);
-			
-			Animal animal = null;
-			while(rs.next()) {
-				String species_type = rs.getString("species_type");
-				if (species_type.equalsIgnoreCase("Fish")) {
-					animal = new Fish(rs.getInt("animal_id"),rs.getString("species_name"), rs.getString("scientific_name"), rs.getDouble("weight"), rs.getString("diet_type"), rs.getDouble("min_temp"), rs.getDouble("max_temp"), rs.getDouble("min_ph"), rs.getDouble("max_ph"),rs.getString("water_salinity"), rs.getInt("tank_id"));
-				} else if (species_type.equalsIgnoreCase("Reptile")) {
-					animal = new Reptile(rs.getInt("animal_id"),rs.getString("species_name"), rs.getString("scientific_name"), rs.getDouble("weight"), rs.getString("diet_type"), rs.getDouble("min_temp"), rs.getDouble("max_temp"), rs.getDouble("min_ph"), rs.getDouble("max_ph"),rs.getDouble("basking_temp"), rs.getDouble("max_time_underwater"), rs.getBoolean("need_dry_land"), rs.getInt("tank_id"));
-				} else if (species_type.equalsIgnoreCase("Invertebrate")) {
-					animal = new Invertebrate(rs.getInt("animal_id"),rs.getString("species_name"), rs.getString("scientific_name"), rs.getDouble("weight"), rs.getString("diet_type"), rs.getDouble("min_temp"), rs.getDouble("max_temp"), rs.getDouble("min_ph"), rs.getDouble("max_ph"),rs.getBoolean("isMolting"), rs.getInt("tank_id"));
-				}
-				
-				animalList.add(animal);
-			}
-		
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
- 	
-    	return animalList;
+    	return FXCollections.observableArrayList(AquariumSystem.getAnimalList());
     }
     
     public void showAnimalList() {
     	ObservableList<Animal> animalList = getAnimalList();
     	
-    	animalIdCol.setCellValueFactory(new PropertyValueFactory<Animal,Integer>("id"));
+    	animalIdCol.setCellValueFactory(new PropertyValueFactory<Animal,String>("id"));
     	speciesNameCol.setCellValueFactory(new PropertyValueFactory<Animal,String>("speciesName"));
     	scientificNameCol.setCellValueFactory(new PropertyValueFactory<Animal,String>("scientificName"));
     	speciesTypeCol.setCellValueFactory(new PropertyValueFactory<Animal,String>("speciesType"));
@@ -229,81 +194,18 @@ public class AnimalListController {
     	Animal selectedAnimal = animalListTable.getSelectionModel().getSelectedItem();
     	
     	if (selectedAnimal != null) {
-        	String query = "DELETE FROM animals WHERE animal_id = '" +  selectedAnimal.getId() +"'" ;
-    		executeQuery(query);
+    		AquariumSystem.removeAnimal(selectedAnimal.getId());
         	showAnimalList();
     	}
 
     }
     
-
-    @FXML
-    void handleAddBtn(ActionEvent event) {
-    	System.out.println("added");
-    	String query = "INSERT INTO animals ("
-    			+ "    species_name,"
-    			+ "    scientific_name,\r\n"
-    			+ "    weight,\r\n"
-    			+ "    diet_type,\r\n"
-    			+ "    min_temp,\r\n"
-    			+ "    max_temp,\r\n"
-    			+ "    min_ph,\r\n"
-    			+ "    max_ph,\r\n"
-    			+ "    tank_id,\r\n"
-    			+ "    species_type,\r\n"
-    			+ "    water_salinity,\r\n"
-    			+ "    basking_temp,\r\n"
-    			+ "    max_time_underwater,\r\n"
-    			+ "    need_dry_land,\r\n"
-    			+ "    isMolting\r\n"
-    			+ ") VALUES (\r\n"
-    			+ "    ' "+ speciesNameTF.getText() +"',\r\n"
-    			+ "    ' " + scientificNameTF.getText() + "',\r\n"
-    			+ "    "+ weightTF.getText() +",\r\n"
-    			+ "    '"+ dietTypeTF.getText() +"',\r\n"
-    			+ "    "+ minTempTF.getText() +",\r\n"
-    			+ "    "+ maxTempTF.getText() +",\r\n"
-    			+ "    "+ minPhTF.getText() +",\r\n"
-    			+ "    "+ maxPhTF.getText() +",\r\n"
-    			+ "    "+ tankIdTF.getText() +",\r\n";
-    			
-    			
-    			if (speciesTypeCB.getValue().equalsIgnoreCase("Fish")) {
-        			query += "    '" + speciesTypeCB.getValue() +"',\r\n"
-        	    			+ "    '" + waterSalinityTF.getText() +"',\r\n"
-        	    			+ "    NULL,\r\n"
-        	    			+ "    NULL,\r\n"
-        	    			+ "    NULL,\r\n"
-        	    			+ "    NULL\r\n"
-        	    			+ ")";
-    			} else if (speciesTypeCB.getValue().equalsIgnoreCase("Invertebrate")) {
-    				query += "    'Invertebrate',\r\n"
-    						+ "    NULL,\r\n"
-    						+ "    NULL,\r\n"
-    						+ "    NULL,\r\n"
-    						+ "    NULL,\r\n"
-    						+ "    "+ isMoltingYesRB.isSelected() +"\r\n"
-    						+ ");"; 
-    			} else if (speciesTypeCB.getValue().equalsIgnoreCase("Reptile")) {
-    				query += "    'Reptile',\r\n"
-    						+ "    NULL,\r\n"
-    						+ "    " + baskingTempTF.getText() +",\r\n"
-    						+ "    " + maxTimeUnderwaterTF.getText() +",\r\n"
-    						+ "    " + needDryLandYesRB.isSelected() +",\r\n"
-    						+ "    NULL\r\n"
-    						+ ")";
-    			}
-
-    	
-    
-    			
-		executeQuery(query);
-    	showAnimalList();
-    }
-    
     @FXML
     void handleRowSelect(MouseEvent event) {
     	Animal animal = animalListTable.getSelectionModel().getSelectedItem();
+    	if (animal == null) {
+    		return;
+    	}
     	
     	speciesNameTF.setText(animal.getSpeciesName());
     	scientificNameTF.setText(animal.getScientificName());
@@ -317,12 +219,12 @@ public class AnimalListController {
     	tankIdTF.setText(animal.getTankId() + "");
     	
     	if (animal.getSpeciesType().equalsIgnoreCase("Fish")) {
-    		waterSalinityTF.setText(((Fish)animal).getWaterSalinity());
+    		waterSalinityTF.setText(((Fishes)animal).getWaterSalinity());
     	} else if (animal.getSpeciesType().equalsIgnoreCase("Reptile")) {
-    		baskingTempTF.setText(((Reptile)animal).getBaskingTemperature() + "");
-    		maxTimeUnderwaterTF.setText(((Reptile)animal).getMaxTimeUnderwater() + "");
+    		baskingTempTF.setText(((Reptiles)animal).getBaskingTemperature() + "");
+    		maxTimeUnderwaterTF.setText(((Reptiles)animal).getMaxTimeUnderwater() + "");
     		
-    		if (((Reptile)animal).isRequiresDryLand()){
+    		if (((Reptiles)animal).isRequiresDryLand()){
     			needDryLandYesRB.setSelected(true);
     			needDryLandNoRB.setSelected(false);
     		} else {
@@ -330,7 +232,7 @@ public class AnimalListController {
     			needDryLandNoRB.setSelected(true);
     		}
     	} else if (animal.getSpeciesType().equalsIgnoreCase("Invertebrate")) {
-    		if (((Invertebrate)animal).isMolting()){
+    		if (((Invertebrates)animal).isMolting()){
     			isMoltingYesRB.setSelected(true);
     			isMoltingNoRB.setSelected(false);
     		} else {
@@ -339,16 +241,6 @@ public class AnimalListController {
     		}
     	}
     	
-    }
-    
-    private void executeQuery(String query) {
-    	try {
-			Connection conn = DatabaseConnection.getConnection();
-			Statement st = conn.createStatement();
-			st.executeUpdate(query);
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
     }
     
     @FXML
